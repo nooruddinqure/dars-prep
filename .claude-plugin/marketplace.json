@@ -1,7 +1,7 @@
 {
-  "name": "dars",
+  "name": "dars-prep",
   "owner": { "name": "nooruddinqure" },
   "plugins": [
-    { "name": "dars", "source": "./", "description": "Urdu Islamic dars decks from Muntakhab Nisaab and Tadreesi Nukat." }
+    { "name": "dars-prep", "source": "./", "description": "Urdu Islamic dars decks from Muntakhab Nisaab and Tadreesi Nukat." }
   ]
 }

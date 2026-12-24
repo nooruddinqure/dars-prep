@@ -1,4 +1,4 @@
-# دروس — Urdu dars decks
+# Dars Preparation — تیاریِ درس
 
 Tools and lesson files for preparing Islamic dars (درس) in Urdu: PowerPoint decks for
 Muntakhab Nisaab lessons.

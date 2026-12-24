@@ -1,7 +1,7 @@
 {
-  "name": "dars",
+  "name": "dars-prep",
   "description": "Urdu Islamic dars decks (PowerPoint) from Muntakhab Nisaab and Tadreesi Nukat: Nastaleeq Urdu, Al_Mushaf Arabic, ayah phrase tables, speaker notes.",
   "version": "0.1.0",
   "author": { "name": "nooruddinqure" },
-  "repository": "https://github.com/nooruddinqure/dars"
+  "repository": "https://github.com/nooruddinqure/dars-prep"
 }

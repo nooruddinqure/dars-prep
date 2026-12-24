@@ -1,9 +1,9 @@
 ---
-name: dars
+name: dars-prep
 description: Make an Urdu Islamic dars (درس) as a PowerPoint deck, mudarris (for the teacher to read) or presentation (animated), from Muntakhab Nisaab, Tadreesi Nukat or the user's own notes. Use when the user asks for a dars, a dars deck or slides on a surah, ayat or Islamic topic.
 ---
 
-# Dars
+# Dars Preparation — تیاریِ درس
 
 The full rules are in `AGENTS.md` at the root of this plugin (two folders above this file).
 Read it before starting; it wins wherever this summary is shorter.
