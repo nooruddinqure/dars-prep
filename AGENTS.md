@@ -1,0 +1,148 @@
+# Dars workspace: rules for making Islamic dars decks
+
+This folder produces Islamic dars (درس) material, mainly **PowerPoint decks in Urdu**
+(right-to-left), with Arabic ayat. Every new dars follows the intake, layout and build rules below.
+
+## 0. Fixed rule: fonts
+
+- **All Urdu text: Nastaleeq** (Jameel Noori Nastaleeq).
+- **All Arabic text (ayat, ahadith, duas, Arabic words): Al_Mushaf.**
+- This applies in every deck, version, table, title, footer and speaker note; no other font
+  may appear in Urdu or Arabic text. Check it in the built deck before handing it over.
+- **No Latin characters anywhere in the text** (slides and notes): no English letters, no English
+  digits, no English punctuation; they break right-to-left lines. Use Urdu digits (۰–۹) and
+  Urdu/Arabic punctuation: ، ؛ ؟ ۔ ٪ and ’’ ‘‘ for quotes. `lib.py` converts digits and these
+  punctuation marks automatically and marks the remaining neutral characters (: — ( ) etc.) right-to-left;
+  English words (e.g. "Space", "Time") must be written in Urdu or left out.
+  `rtl_check.py` must report **0 problems** before a deck is handed over.
+
+## 1. Intake: ask before making anything
+
+Before writing content or building a deck for a new dars, ask the user these questions
+(use AskUserQuestion; skip only what the user has already answered in the request):
+
+1. **Version**: which deck(s)?
+   - **Presentation (پریزنٹیشن)**: visual and **animated** (click animations, transitions),
+     designed for showing on a screen to the audience.
+   - **Mudarris (مدرس)**: **for the teacher to read from**. Large fonts, simple layout,
+     **no animations**, one idea per slide, full text written out so it can be read aloud.
+   - **Both**: two decks built from the same content file.
+2. **Duration** in minutes. Default pace: **about 1 content slide per minute**
+   (40 min ≈ 40 content slides, plus title, divider and closing slides).
+   Propose the slide count and outline before building.
+3. **Content**: what the dars is built from, and its topic or central ayat. Usual sources:
+   - Muntakhab Nisaab course text + Tadreesi Nukat (merge both; where they differ keep both views,
+     where one gives more detail build on the fuller one)
+   - The user's own notes or a topic (draft it, the user checks it)
+   - Video or bayan transcripts
+   - Other books or PDFs the user provides
+4. **Audience and program type** if not obvious (رفقاء / عام سامعین / workshop / ...).
+5. **Series and lesson number**, to name the folder (see section 2).
+
+Show the outline (sections, slide count per section, timing) and get a yes before building.
+
+## 2. Folder layout
+
+```
+dars/
+├─ AGENTS.md                 these rules
+├─ sources/                  list of source books (links only), surah → page index, fetch scripts
+│  ├─ sources.json           each book: official link, file name, sha256
+│  ├─ index.json             Muntakhab Nisaab: dars → surah, text pages, Tadreesi Nukat pages
+│  ├─ fetch_sources.py       downloads the books into sources/pdf/ (not in git)
+│  └─ get_dars.py            copies one dars's pages into a lesson's 01_sources
+├─ _shared/
+│  ├─ pptx_kit/              lib.py, comp.py, add_notes.py, check.ps1 (copy into a lesson's 03_build)
+│  ├─ theme/reference_theme.pptx   backgrounds, colours and fonts every deck copies
+│  └─ lesson_template/       empty lesson folder to copy
+└─ <series>/                 e.g. muntakhab_nisaab, khutbaat, ramadan
+   └─ <lesson folder>/
+      ├─ 01_sources/         original PDFs and their Markdown conversions, never edited (not in git)
+      ├─ 02_notes/           the merged lesson plan (.md): the single content source for both decks
+      ├─ 03_build/           scripts that generate the deck(s), speaker notes JSON, fit.json
+      ├─ 04_output/          final decks only
+      └─ _archive/           older drafts and superseded decks (never delete, move here)
+```
+
+- **Muntakhab Nisaab sources**: two sets are used for every dars: the main text
+  (مطالعۂ قرآن حکیم کا منتخب نصاب, `MN-text-1/2`) and Tadreesi Nukat (`TN-1`..`TN-6`).
+  Look the dars up in `sources/index.json`, run `python sources/fetch_sources.py` once, then
+  `python sources/get_dars.py <dars no.> <lesson folder>` to put its pages into `01_sources`.
+  TN-6 (Surah al-Hadid) is incomplete at the publisher: say so when a Hadid dars is asked for.
+- **Git**: the folder is a public GitHub repository. Never commit books, transcriptions of books,
+  other people's translations or tafseer, fonts, or built decks/PDFs (`.gitignore` covers them).
+  Only links, our own scripts, notes, outlines and translations go in. Share finished files
+  through GitHub Releases.
+- **Lesson folder names**: Muntakhab Nisaab uses the Tadreesi Nukat numbering,
+  `p<part>_<NN>_<topic>` (e.g. `p1_05_hamim_sajdah_30_36`, `p2_01_haqeeqat_e_imaan_surah_fatiha`).
+  TN-1 counts «حقیقت و اقسامِ شرک» as its 4th dars, so Ha Mim Sajdah is `p1_05` although
+  `index.json` lists it as dars 4 of the text.
+  Other series use `<NN>_<topic>`. Latin letters, lowercase, underscores.
+  Confirm the number with the user when unsure.
+- **Final deck names** (Urdu title allowed):
+  `<عنوان> — پریزنٹیشن.pptx` and `<عنوان> — مدرس.pptx`.
+- Only final decks go in `04_output`. When a deck is replaced, move the old one to `_archive`.
+- Before moving, renaming or archiving existing decks, ask the user **file by file**.
+- PowerPoint lock files (`~$*.pptx`) are leftovers: delete them only when that deck is not open.
+
+## 3. Design rules
+
+Shared by both versions:
+- Fonts: **Jameel Noori Nastaleeq** for Urdu, **Al_Mushaf** for Arabic, never a Latin font
+  in Urdu/Arabic text (`lib.py` splits runs by font coverage and handles RTL marks).
+- Theme: green / gold / cream, from `_shared/theme/reference_theme.pptx`
+  (colours and backgrounds are defined in `lib.py`).
+- Urdu digits (۱۲۳) and Urdu list numbering (۱۔ ۲۔), not Latin.
+- Arabic ayat: always with surah and ayah reference; check the text against the source.
+- **Speaker notes on every slide in both versions**: points to explain, references, and a time cue.
+- **Slide text = short points, never long sentences** (both versions). Turn each sentence into a
+  few words or a short phrase, e.g. «مدنی سورۃ»، «خطاب: براہِ راست مسلمانوں سے»، «اہم قرآنی مضامین کا خلاصہ».
+  The full explanation goes into the speaker notes, so nothing from the source is lost.
+  Exception: an ayah's or hadith's translation is given in full.
+- **Fill the slide, no large empty areas.** Short points must not sit in a full-width list that
+  leaves half the slide blank. Pick the layout from the content:
+  - 2–6 short points → card grid (`T_grid`, e.g. 2×2), the key point highlighted (`hl=True`)
+  - a word or term with its meanings → `T_word_study` (big word card on the right,
+    key | value cards on the left, key and value on one line)
+  - comparison → `T_two_col`; sequence → `T_flow`; structured data → `T_table`
+  Look at the rendered slide and fix empty space before handing it over.
+- **Ayah or hadith with translation → phrase table** (`T_ayah_table`): Arabic on the right,
+  its Urdu translation on the left, **split into meaningful phrases** (one phrase per row, as
+  Tadreesi Nukat splits them). The table is **compact**: tight line spacing and small cell padding,
+  so as many phrases as possible fit on one slide (a 6-phrase ayah fits on one slide at
+  Arabic 36 / Urdu 34 pt). Only when they truly don't fit, the ayah continues on the next slide,
+  titled «… (جاری)».
+
+**Presentation version**: visual and animated
+- Fade/rise click animations and push transitions (as in `lib.py`).
+- Tables, diagrams and cards to show structure; short text on each slide.
+
+**Mudarris version**: for reading
+- Same theme, **no animations or transitions**.
+- Large text: Urdu about **32–40 pt**, Arabic ayat larger; one idea per slide.
+- Plain layout, no decorative clutter.
+
+## 4. Build and check
+
+1. Write or merge the content into `02_notes/<lesson>.md` first; both decks come from it.
+2. In `03_build/`, write a content script that imports the kit from `_shared/pptx_kit`
+   (see `muntakhab_nisaab/p2_04_surah_taghabun/03_build/demo_mudarris.py`) and builds the deck(s):
+   `lib.Deck(REF)` for the presentation, `lib.Deck(REF, animate=False)` for the mudarris version.
+   Text markup: `{arabic}` switches to Al_Mushaf, `**bold**`.
+3. Run `rtl_check.py deck.pptx` (must print 0 problems), then run `check.ps1` (it opens the deck in PowerPoint and reports overflowing text boxes and tables)
+   and fix every overflow before handing the deck over.
+4. Add speaker notes with `add_notes.py deck.pptx notes.json`. JSON format:
+   `{"<slide no.>": ["point 1", "point 2", ...]}`; each value must be a **list** of points
+   (a plain string breaks into one paragraph per character). Mark Arabic in notes with `{...}`.
+5. Look at rendered slides (export PNGs with `check.ps1 -outdir`) before saying a deck is done.
+
+## 5. Lessons so far
+
+| Folder | Lesson | Final deck(s) |
+|---|---|---|
+| `muntakhab_nisaab/p1_03_surah_luqman_ruku2` | سورۃ لقمان رکوع ۲ — حکمتِ قرآنی کی اساسات (حصّہ اوّل، درسِ سوم) | presentation |
+| `muntakhab_nisaab/p1_05_hamim_sajdah_30_36` | درسِ پنجم — حَظٌّ عَظِیْم (حٰمٓ السجدۃ ۳۰–۳۶) | presentation |
+| `muntakhab_nisaab/p2_01_haqeeqat_e_imaan_surah_fatiha` | حقیقتِ ایمان اور سورۃ الفاتحہ (حصّہ دوم، درسِ اوّل) | presentation (scripted) |
+| `muntakhab_nisaab/p2_04_surah_taghabun` | سورۃ التغابن (حصّہ دوم، درسِ چہارم); source: Tadreesi Nukat MN-2, pp. 60–101; full dars 80 min | **mudarris, 70 slides** (`03_build/build_full.py` = part_a/b/c + notes_a/b/c); presentation version not made yet |
+
+Update this table whenever a lesson is added or a deck version is made.

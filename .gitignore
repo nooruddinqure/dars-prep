@@ -1,0 +1,17 @@
+# Books and other people's texts: never committed. Get them with sources/fetch_sources.py.
+sources/pdf/
+**/01_sources/
+
+# Built decks and PDFs, and old drafts (share finished files through GitHub Releases)
+**/04_output/
+**/_archive/
+*.pdf
+*.pptx
+!_shared/theme/reference_theme.pptx
+
+# Leftovers
+~$*
+__pycache__/
+*.pyc
+**/04_output/*.html
+.claude/
