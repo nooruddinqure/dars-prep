@@ -45,3 +45,8 @@ listed in both editions (old files and Quran Academy's new editions), with pages
 
 The Urdu translations and notes in this repository were prepared with AI assistance and
 should be checked by a scholar before use. Corrections are welcome as issues or pull requests.
+
+## Licence
+
+The scripts, rules and theme in this repository are under the [MIT License](LICENSE).
+The source books are not part of this repository and remain under their publishers' terms.
