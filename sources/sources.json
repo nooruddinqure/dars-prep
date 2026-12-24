@@ -32,6 +32,26 @@
   {"id": "TN-6", "title": "تدریسی نکات، منتخب نصاب ۶ (جدید ایڈیشن، حافظ انجینئر نوید احمد، ۲۰۲۲)", "series": "muntakhab_nisaab", "type": "tadreesi_nukat",
    "url": "https://data.quranacademy.com/BOOKS/9_-_Muntakhab_Nisab/MN_Nikat_Barae_Dars-o-Tadrees_Part_6.pdf",
    "file": "MN_Nikat_Barae_Dars-o-Tadrees_Part_6.pdf",
-   "sha256": "bf0d5b0504108cbea0ebea40f68a4378a79ce897643df92c434293d3515ddf9c"}
+   "sha256": "bf0d5b0504108cbea0ebea40f68a4378a79ce897643df92c434293d3515ddf9c"},
+  {"id": "TN-1-new", "title": "تدریسی نکات، منتخب نصاب ۱ (جدید ایڈیشن، حافظ انجینئر نوید احمد)", "series": "muntakhab_nisaab", "type": "tadreesi_nukat",
+   "url": "https://data.quranacademy.com/BOOKS/9_-_Muntakhab_Nisab/MN_Nikat_Barae_Dars-o-Tadrees_Part_1.pdf",
+   "file": "MN_Nikat_Barae_Dars-o-Tadrees_Part_1.pdf",
+   "sha256": "08da6ae5f1dde13574cc93d6bf5d2a200551ac04257b521b53725f2fbb5d0bc6"},
+  {"id": "TN-2-new", "title": "تدریسی نکات، منتخب نصاب ۲ (جدید ایڈیشن، حافظ انجینئر نوید احمد)", "series": "muntakhab_nisaab", "type": "tadreesi_nukat",
+   "url": "https://data.quranacademy.com/BOOKS/9_-_Muntakhab_Nisab/MN_Nikat_Barae_Dars-o-Tadrees_Part_2.pdf",
+   "file": "MN_Nikat_Barae_Dars-o-Tadrees_Part_2.pdf",
+   "sha256": "a93dee72c9d0140fa104b7f0c2ceca3f239798f6d4e412badb3365ef21d65a14"},
+  {"id": "TN-3-new", "title": "تدریسی نکات، منتخب نصاب ۳ (جدید ایڈیشن، حافظ انجینئر نوید احمد)", "series": "muntakhab_nisaab", "type": "tadreesi_nukat",
+   "url": "https://data.quranacademy.com/BOOKS/9_-_Muntakhab_Nisab/MN_Nikat_Barae_Dars-o-Tadrees_Part_3.pdf",
+   "file": "MN_Nikat_Barae_Dars-o-Tadrees_Part_3.pdf",
+   "sha256": "448476993f9d2f439f5dc28374c0b4849b881f975344a796a2895690afbdb727"},
+  {"id": "TN-4-new", "title": "تدریسی نکات، منتخب نصاب ۴ (جدید ایڈیشن، حافظ انجینئر نوید احمد)", "series": "muntakhab_nisaab", "type": "tadreesi_nukat",
+   "url": "https://data.quranacademy.com/BOOKS/9_-_Muntakhab_Nisab/MN_Nikat_Barae_Dars-o-Tadrees_Part_4.pdf",
+   "file": "MN_Nikat_Barae_Dars-o-Tadrees_Part_4.pdf",
+   "sha256": "dd790bbc177cde8f356cb12c24ebeac2e5e79a661107551bd5525113bcaf22e5"},
+  {"id": "TN-5-new", "title": "تدریسی نکات، منتخب نصاب ۵ (جدید ایڈیشن، حافظ انجینئر نوید احمد)", "series": "muntakhab_nisaab", "type": "tadreesi_nukat",
+   "url": "https://data.quranacademy.com/BOOKS/9_-_Muntakhab_Nisab/MN_Nikat_Barae_Dars-o-Tadrees_Part_5.pdf",
+   "file": "MN_Nikat_Barae_Dars-o-Tadrees_Part_5.pdf",
+   "sha256": "a23755eab72bd28d630b143fa76d57a4b9bbe75116356ec362e3834e4591e162"}
  ]
 }

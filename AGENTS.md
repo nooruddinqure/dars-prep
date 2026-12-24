@@ -69,7 +69,9 @@ dars/
   Look the dars up in `sources/index.json`, run `python sources/fetch_sources.py` once, then
   `python sources/get_dars.py <dars no.> <lesson folder>` to put its pages into `01_sources`.
   TN-6 (Surah al-Hadid) is the 2022 new edition; the old `BU-9-33` file is incomplete (24 pages).
-  Quran Academy also has 2023 new editions of TN parts 1–5 (different page numbers, not yet indexed).
+  TN parts 1–5 exist in two editions: the old files (`TN-1`..`TN-5`, used by the lessons so far)
+  and Quran Academy's new editions (`TN-1-new`..`TN-5-new`, 2021–22, fuller). `index.json` gives
+  both; prefer the new edition for new lessons and mention which one the slides follow.
 - **Git**: the folder is a public GitHub repository. Never commit books, transcriptions of books,
   other people's translations or tafseer, fonts, or built decks/PDFs (`.gitignore` covers them).
   Only links, our own scripts, notes, outlines and translations go in. Share finished files

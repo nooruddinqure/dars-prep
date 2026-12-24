@@ -32,7 +32,8 @@ python sources/get_dars.py 8 muntakhab_nisaab/p2_04_surah_taghabun   # copy thos
 ```
 
 `index.json` maps all 31 dars. Tadreesi Nukat part 6 (Surah al-Hadid) uses Quran Academy's
-2022 new edition; the older file on the same sites has only its first 24 pages.
+2022 new edition; the older file on the same sites has only its first 24 pages. Parts 1–5 are
+listed in both editions (old files and Quran Academy's new editions), with pages for each.
 
 ## Requirements
 
