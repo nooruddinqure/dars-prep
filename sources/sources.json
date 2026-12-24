@@ -29,9 +29,9 @@
    "url": "https://data.quranacademy.com/BOOKS/9_-_Muntakhab_Nisab/BU-9-32-Tadreesi_Nukat_MN-5.pdf",
    "file": "BU-9-32-Tadreesi_Nukat_MN-5.pdf",
    "sha256": "de16da928bfa89083303525365f8228ffd3a0176924d2575b75b5f97ae6cfeeb"},
-  {"id": "TN-6", "title": "تدریسی نکات، منتخب نصاب ۶", "series": "muntakhab_nisaab", "type": "tadreesi_nukat",
-   "url": "https://data.quranacademy.com/BOOKS/9_-_Muntakhab_Nisab/BU-9-33-Tadreesi_Nukat_MN-6.pdf",
-   "file": "BU-9-33-Tadreesi_Nukat_MN-6.pdf",
-   "sha256": "98b3f04de6344fb11862acd1fd65e9c12f41a54aa27b32027a707ce577908cc2"}
+  {"id": "TN-6", "title": "تدریسی نکات، منتخب نصاب ۶ (جدید ایڈیشن، حافظ انجینئر نوید احمد، ۲۰۲۲)", "series": "muntakhab_nisaab", "type": "tadreesi_nukat",
+   "url": "https://data.quranacademy.com/BOOKS/9_-_Muntakhab_Nisab/MN_Nikat_Barae_Dars-o-Tadrees_Part_6.pdf",
+   "file": "MN_Nikat_Barae_Dars-o-Tadrees_Part_6.pdf",
+   "sha256": "bf0d5b0504108cbea0ebea40f68a4378a79ce897643df92c434293d3515ddf9c"}
  ]
 }

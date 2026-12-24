@@ -3,7 +3,8 @@
  "notes": {
   "TN-4": "The Tadreesi Nukat lesson order in this part differs from the text: Hajj, Tauba 24, Saff, Jumu'ah, then حقیقتِ نفاق and Munafiqun.",
   "TN-5": "Older lesson plan: Ankaboot 1-13, Ankaboot ruku 5-7, Kahf 27-29, Baqarah 153-157, then the ghazwat (Badr, Uhud, Ahzab, Hudaybiyah, Fath Makkah, Tabuk). Mapped to the text's dars 20-24 by subject.",
-  "TN-6": "The publisher's file is incomplete: it has 24 pages, while its contents page lists seven parts on Surah al-Hadid up to page 134. Only the opening of the Hadid notes is available."
+  "TN-6": "New edition (2022, 152 pages). The old 2005 file on the same site (BU-9-33-Tadreesi_Nukat_MN-6.pdf) has only 24 of its pages.",
+  "new_editions": "Quran Academy also published new editions of Tadreesi Nukat parts 1-5 in 2023 (MN_Nikat_Barae_Dars-o-Tadrees_Part_1..5.pdf, 24-55 MB). Their page numbers differ; this index uses the older files listed in sources.json for parts 1-5."
  },
  "hissas": [
   {"hissa": 1, "title": "جامع اسباق", "intro": [
@@ -18,7 +19,8 @@
   {"hissa": 5, "title": "مباحثِ تواصی بالصبر (صبر و مصابرت)", "intro": [
     {"book": "TN-5", "title": "حقیقتِ صبر", "pages": [6, 24]}]},
   {"hissa": 6, "title": "جامع سبق: سورۃ الحدید", "intro": [
-    {"book": "MN-text-2", "title": "چند تمہیدی امور", "pages": [367, 375]}]}
+    {"book": "MN-text-2", "title": "چند تمہیدی امور", "pages": [367, 375]},
+    {"book": "TN-6", "title": "تعارف سورۃ الحدید", "pages": [5, 7]}]}
  ],
  "dars": [
   {"dars": 1, "hissa": 1, "n": 1, "title": "لوازمِ نجات", "surah": "سورۃ العصر",
@@ -79,18 +81,18 @@
   {"dars": 24, "hissa": 5, "n": 5, "title": "فتح و نصرت کا نقطۂ آغاز: صلحِ حدیبیہ اور بیعتِ رضوان", "surah": "سورۃ الفتح، آخری رکوع",
    "text": {"book": "MN-text-2", "pages": [343, 365]}, "nukat": [{"book": "TN-5", "pages": [176, 197]}]},
   {"dars": 25, "hissa": 6, "n": 1, "title": "ذات و صفاتِ باری تعالیٰ کا بیان", "surah": "سورۃ الحدید ۱–۶",
-   "text": {"book": "MN-text-2", "pages": [376, 440]}, "nukat": [{"book": "TN-6", "pages": [5, 24], "partial": true}]},
+   "text": {"book": "MN-text-2", "pages": [376, 440]}, "nukat": [{"book": "TN-6", "pages": [8, 27]}]},
   {"dars": 26, "hissa": 6, "n": 2, "title": "انسانوں سے دو تقاضے: ایمان اور انفاق", "surah": "سورۃ الحدید ۷–۱۱",
-   "text": {"book": "MN-text-2", "pages": [441, 474]}, "nukat": [{"book": "TN-6", "pages": [5, 24], "partial": true}]},
+   "text": {"book": "MN-text-2", "pages": [441, 474]}, "nukat": [{"book": "TN-6", "pages": [28, 45]}]},
   {"dars": 27, "hissa": 6, "n": 3, "title": "میدانِ حشر میں اہلِ ایمان کا نور؛ اہلِ ایمان اور منافقین میں تفریق", "surah": "سورۃ الحدید ۱۲–۱۵",
-   "text": {"book": "MN-text-2", "pages": [475, 500]}, "nukat": []},
+   "text": {"book": "MN-text-2", "pages": [475, 500]}, "nukat": [{"book": "TN-6", "pages": [46, 61]}]},
   {"dars": 28, "hissa": 6, "n": 4, "title": "ترغیب و ترہیب اور سلوکِ قرآنی منزل بہ منزل", "surah": "سورۃ الحدید ۱۶–۱۹",
-   "text": {"book": "MN-text-2", "pages": [501, 563]}, "nukat": []},
+   "text": {"book": "MN-text-2", "pages": [501, 563]}, "nukat": [{"book": "TN-6", "pages": [62, 73]}]},
   {"dars": 29, "hissa": 6, "n": 5, "title": "حیاتِ دنیوی کے ناگزیر مراحل اور حیاتِ اُخروی سے تقابل", "surah": "سورۃ الحدید ۲۰–۲۴",
-   "text": {"book": "MN-text-2", "pages": [564, 590]}, "nukat": []},
+   "text": {"book": "MN-text-2", "pages": [564, 590]}, "nukat": [{"book": "TN-6", "pages": [74, 108]}]},
   {"dars": 30, "hissa": 6, "n": 6, "title": "ارسالِ رسل اور انزالِ کتاب و میزان کی غرض: قیامِ عدل و قسط", "surah": "سورۃ الحدید ۲۵",
-   "text": {"book": "MN-text-2", "pages": [591, 622]}, "nukat": []},
+   "text": {"book": "MN-text-2", "pages": [591, 622]}, "nukat": [{"book": "TN-6", "pages": [109, 125]}]},
   {"dars": 31, "hissa": 6, "n": 7, "title": "ترکِ دنیا اور رہبانیت کی نفی؛ نجات کی واحد راہ: اتباعِ محمد ﷺ", "surah": "سورۃ الحدید ۲۶–۲۹",
-   "text": {"book": "MN-text-2", "pages": [623, 670]}, "nukat": []}
+   "text": {"book": "MN-text-2", "pages": [623, 670]}, "nukat": [{"book": "TN-6", "pages": [126, 152]}]}
  ]
 }
