@@ -47,6 +47,9 @@ Before writing content or building a deck for a new dars, ask the user these que
    arguments behind it), and they sit **with the ayah and/or topic they belong to**, not in a
    separate section. Mark them on the slide so they read as an addition, and name any thinker
    or book they come from in the notes.
+   **Every philosophical point is approved by the user before it goes into a deck**: first list the
+   proposed points (with the ayah each belongs to and its source) for the user to accept or reject,
+   then add only the accepted ones.
 
 Show the outline (sections, slide count per section, timing) and get a yes before building.
 

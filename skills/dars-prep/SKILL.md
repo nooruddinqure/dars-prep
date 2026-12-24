@@ -31,6 +31,7 @@ Read it before starting; it wins wherever this summary is shorter.
 - Opening hadith (if chosen) right after the title slide, as an Arabic | Urdu phrase table with reference.
 - Philosophical points (if chosen): the philosophy related to the concept, placed **with the
   ayah and/or topic** it belongs to, not in a separate section; sources named in the notes.
+  Propose them to the user first; only the points the user approves go into the deck.
 - Urdu in Jameel Noori Nastaleeq, Arabic in Al_Mushaf, no Latin characters, Urdu digits.
 - Ayah with translation → phrase table (`T_ayah_table`), compact, one meaningful phrase per row.
 - Fill the slide: card grid, word study, two columns, flow or table, never a half-empty list.
