@@ -63,8 +63,13 @@ dars/
 ├─ _shared/
 │  ├─ pptx_kit/              lib.py, comp.py, add_notes.py, check.ps1 (copy into a lesson's 03_build)
 │  ├─ theme/reference_theme.pptx   backgrounds, colours and fonts every deck copies
-│  └─ lesson_template/       empty lesson folder to copy
+│  ├─ lesson_template/       empty lesson folder to copy
+│  └─ example/               a 4-slide example lesson script
+
+Lessons live OUTSIDE this folder, on the user's Google Drive (never in git):
+G:\My Drive\dars\
 └─ <series>/                 e.g. muntakhab_nisaab, khutbaat, ramadan
+   ├─ LESSONS.md             list of lessons made so far
    └─ <lesson folder>/
       ├─ 01_sources/         original PDFs and their Markdown conversions, never edited (not in git)
       ├─ 02_notes/           the merged lesson plan (.md): the single content source for both decks
@@ -153,6 +158,9 @@ Shared by both versions:
 
 ## 5. Lessons so far
 
-The user's own lessons (notes, build scripts, decks) are **not in git**: they are kept on
-Google Drive. The list of lessons made so far is in `muntakhab_nisaab/LESSONS.md` (local).
-Update it whenever a lesson is added or a deck version is made.
+The user's own lessons (notes, build scripts, decks) are **not in git**: they are on Google Drive
+in `G:\My Drive\dars\<series>\`. The list of lessons made so far is
+`G:\My Drive\dars\muntakhab_nisaab\LESSONS.md`; update it whenever a lesson is added or a deck
+version is made. Lesson scripts find the kit through the `DARS_HOME` environment variable
+(default: this folder), e.g.
+`DARS = os.environ.get('DARS_HOME', r'<path of this folder>')`.
