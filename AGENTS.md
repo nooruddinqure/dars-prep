@@ -38,6 +38,15 @@ Before writing content or building a deck for a new dars, ask the user these que
    - Other books or PDFs the user provides
 4. **Audience and program type** if not obvious (رفقاء / عام سامعین / workshop / ...).
 5. **Series and lesson number**, to name the folder (see section 2).
+6. **Opening hadith**: open the dars with the virtue of studying the Quran? (one, both, or none)
+   - «خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ» (صحیح بخاری ۵۰۲۷)
+   - «مَا اجْتَمَعَ قَوْمٌ فِي بَيْتٍ مِنْ بُيُوتِ اللهِ يَتْلُونَ كِتَابَ اللهِ وَيَتَدَارَسُونَهُ بَيْنَهُمْ إِلَّا نَزَلَتْ عَلَيْهِمُ السَّكِينَةُ وَغَشِيَتْهُمُ الرَّحْمَةُ وَحَفَّتْهُمُ الْمَلَائِكَةُ وَذَكَرَهُمُ اللهُ فِيمَنْ عِنْدَهُ» (صحیح مسلم ۲۶۹۹)
+   If yes, it goes right after the title slide as a phrase table (`T_ayah_table`) with its reference.
+7. **Philosophical points**: add them? Only when the user says yes, never by default.
+   They are the philosophy related to the concept being taught (the reasoning, wisdom and
+   arguments behind it), and they sit **with the ayah and/or topic they belong to**, not in a
+   separate section. Mark them on the slide so they read as an addition, and name any thinker
+   or book they come from in the notes.
 
 Show the outline (sections, slide count per section, timing) and get a yes before building.
 
@@ -100,8 +109,11 @@ Shared by both versions:
 - **Speaker notes on every slide in both versions**: points to explain, references, and a time cue.
 - **Slide text = short points, never long sentences** (both versions). Turn each sentence into a
   few words or a short phrase, e.g. «مدنی سورۃ»، «خطاب: براہِ راست مسلمانوں سے»، «اہم قرآنی مضامین کا خلاصہ».
-  The full explanation goes into the speaker notes, so nothing from the source is lost.
   Exception: an ayah's or hadith's translation is given in full.
+- **Every point is on a slide; the explanation is in the notes.** Each point of the content
+  appears on some slide as a short phrase, so the slides alone cover the whole dars. All the
+  explaining (details, examples, references, stories) goes into the speaker notes, so nothing
+  from the source is lost.
 - **Fill the slide, no large empty areas.** Short points must not sit in a full-width list that
   leaves half the slide blank. Pick the layout from the content:
   - 2–6 short points → card grid (`T_grid`, e.g. 2×2), the key point highlighted (`hl=True`)

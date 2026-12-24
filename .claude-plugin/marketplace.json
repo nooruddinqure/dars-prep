@@ -1,0 +1,7 @@
+{
+  "name": "dars",
+  "owner": { "name": "nooruddinqure" },
+  "plugins": [
+    { "name": "dars", "source": "./", "description": "Urdu Islamic dars decks from Muntakhab Nisaab and Tadreesi Nukat." }
+  ]
+}
