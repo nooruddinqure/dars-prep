@@ -141,7 +141,7 @@ Shared by both versions:
 
 1. Write or merge the content into `02_notes/<lesson>.md` first; both decks come from it.
 2. In `03_build/`, write a content script that imports the kit from `_shared/pptx_kit`
-   (see `muntakhab_nisaab/p2_04_surah_taghabun/03_build/demo_mudarris.py`) and builds the deck(s):
+   (see `_shared/example/example_dars.py`) and builds the deck(s):
    `lib.Deck(REF)` for the presentation, `lib.Deck(REF, animate=False)` for the mudarris version.
    Text markup: `{arabic}` switches to Al_Mushaf, `**bold**`.
 3. Run `rtl_check.py deck.pptx` (must print 0 problems), then run `check.ps1` (it opens the deck in PowerPoint and reports overflowing text boxes and tables)
@@ -153,11 +153,6 @@ Shared by both versions:
 
 ## 5. Lessons so far
 
-| Folder | Lesson | Final deck(s) |
-|---|---|---|
-| `muntakhab_nisaab/p1_03_surah_luqman_ruku2` | سورۃ لقمان رکوع ۲ — حکمتِ قرآنی کی اساسات (حصّہ اوّل، درسِ سوم) | presentation |
-| `muntakhab_nisaab/p1_05_hamim_sajdah_30_36` | درسِ پنجم — حَظٌّ عَظِیْم (حٰمٓ السجدۃ ۳۰–۳۶) | presentation |
-| `muntakhab_nisaab/p2_01_haqeeqat_e_imaan_surah_fatiha` | حقیقتِ ایمان اور سورۃ الفاتحہ (حصّہ دوم، درسِ اوّل) | presentation (scripted) |
-| `muntakhab_nisaab/p2_04_surah_taghabun` | سورۃ التغابن (حصّہ دوم، درسِ چہارم); source: Tadreesi Nukat MN-2, pp. 60–101; full dars 80 min | **mudarris, 70 slides** (`03_build/build_full.py` = part_a/b/c + notes_a/b/c); presentation version not made yet |
-
-Update this table whenever a lesson is added or a deck version is made.
+The user's own lessons (notes, build scripts, decks) are **not in git**: they are kept on
+Google Drive. The list of lessons made so far is in `muntakhab_nisaab/LESSONS.md` (local).
+Update it whenever a lesson is added or a deck version is made.

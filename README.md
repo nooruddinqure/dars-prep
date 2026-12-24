@@ -11,9 +11,9 @@ The working rules (fonts, layout, intake questions, checks) are in [AGENTS.md](A
 | `sources/` | The source books as **links only** (`sources.json`), an index of every Muntakhab Nisaab dars with its surah and page numbers (`index.json`), and scripts to download the books and cut out one dars |
 | `_shared/pptx_kit/` | Deck generator (right-to-left Urdu, Arabic ayat, phrase tables, speaker notes) and its checks |
 | `_shared/theme/` | Colour theme and backgrounds every deck uses |
-| `muntakhab_nisaab/` | One folder per lesson: notes, build scripts and speaker notes |
+| `_shared/example/` | A 4-slide example lesson script (Surah al-Asr) to copy |
 
-The books themselves, transcriptions of them and built decks are **not** in this
+Lessons made with these tools, the books themselves, transcriptions of them and built decks are **not** in this
 repository: they belong to their publishers. Finished decks are attached to
 [Releases](../../releases).
 
@@ -27,7 +27,7 @@ Both are published free by Tanzeem-e-Islami and Quran Academy (Anjuman Khuddam-u
 ```
 python sources/fetch_sources.py                 # download all books from the publishers
 python sources/get_dars.py 8                    # show dars 8: Surah at-Taghabun and its pages
-python sources/get_dars.py 8 muntakhab_nisaab/p2_04_surah_taghabun   # copy those pages into the lesson
+python sources/get_dars.py 8 my_lessons/p2_04_surah_taghabun   # copy those pages into a lesson folder
 ```
 
 `index.json` maps all 31 dars. Tadreesi Nukat part 6 (Surah al-Hadid) uses Quran Academy's
