@@ -1,7 +1,7 @@
-# دروس — Urdu dars material: decks and translations
+# دروس — Urdu dars decks
 
 Tools and lesson files for preparing Islamic dars (درس) in Urdu: PowerPoint decks for
-Muntakhab Nisaab lessons, and side-by-side Arabic/Urdu translation PDFs.
+Muntakhab Nisaab lessons.
 The working rules (fonts, layout, intake questions, checks) are in [AGENTS.md](AGENTS.md).
 
 ## What is here
@@ -12,10 +12,9 @@ The working rules (fonts, layout, intake questions, checks) are in [AGENTS.md](A
 | `_shared/pptx_kit/` | Deck generator (right-to-left Urdu, Arabic ayat, phrase tables, speaker notes) and its checks |
 | `_shared/theme/` | Colour theme and backgrounds every deck uses |
 | `muntakhab_nisaab/` | One folder per lesson: notes, build scripts and speaker notes |
-| `tarajim/` | Translations, e.g. al-Aqidah al-Tahawiyyah (Arabic right, Urdu left, phrase by phrase) |
 
-The books themselves, transcriptions of them and built decks/PDFs are **not** in this
-repository: they belong to their publishers. Finished decks and PDFs are attached to
+The books themselves, transcriptions of them and built decks are **not** in this
+repository: they belong to their publishers. Finished decks are attached to
 [Releases](../../releases).
 
 ## Muntakhab Nisaab: two sources for every dars
@@ -39,7 +38,6 @@ listed in both editions (old files and Quran Academy's new editions), with pages
 
 - Python 3 with `pymupdf` (`pip install pymupdf`)
 - Windows with PowerPoint, for the deck overflow check (`check.ps1`)
-- Google Chrome, for the translation PDFs
 - Fonts (not included, install them yourself): **Jameel Noori Nastaleeq** (Urdu) and
   **Al Mushaf** (Arabic)
 

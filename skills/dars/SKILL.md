@@ -1,6 +1,6 @@
 ---
 name: dars
-description: Make an Urdu Islamic dars (درس) as a PowerPoint deck, mudarris (for the teacher to read) or presentation (animated), from Muntakhab Nisaab, Tadreesi Nukat or the user's own notes. Use when the user asks for a dars, a dars deck or slides on a surah, ayat or Islamic topic, or for a side-by-side Arabic | Urdu translation PDF.
+description: Make an Urdu Islamic dars (درس) as a PowerPoint deck, mudarris (for the teacher to read) or presentation (animated), from Muntakhab Nisaab, Tadreesi Nukat or the user's own notes. Use when the user asks for a dars, a dars deck or slides on a surah, ayat or Islamic topic.
 ---
 
 # Dars
