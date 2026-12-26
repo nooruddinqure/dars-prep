@@ -89,6 +89,14 @@ G:\My Drive\dars\
   TN parts 1–5 exist in two editions: the old files (`TN-1`..`TN-5`, used by the lessons so far)
   and Quran Academy's new editions (`TN-1-new`..`TN-5-new`, 2021–22, fuller). `index.json` gives
   both; prefer the new edition for new lessons and mention which one the slides follow.
+- **Bayan ul Quran** (Dr Israr Ahmad), all 114 surahs as Markdown, is on the user's Drive:
+  `G:\My Drive\dars\_sources\bayan_ul_quran\NNN_<surah>.md` («تمہیدی کلمات», then each ayah with
+  translation and tafseer). Read it from there. Private copy: never in git.
+- **Web findings**: everything looked up online (hadith text and grading, quotations, references) is
+  saved as records in `G:\My Drive\dars\_sources\web_findings\findings.jsonl` (fields in its README) and
+  passed to the knowledge graph session. Look there before searching the web again.
+- **Read a scanned page only once**: whatever is read from a scanned book is saved the same day as
+  Markdown in the lesson's `01_sources` (`<book>_p<from>-<to>.md`). Look there before opening a PDF.
 - **Git**: the folder is a public GitHub repository. Never commit books, transcriptions of books,
   other people's translations or tafseer, fonts, or built decks/PDFs (`.gitignore` covers them).
   Only links, our own scripts, notes, outlines and translations go in. Share finished files
@@ -99,8 +107,10 @@ G:\My Drive\dars\
   `index.json` lists it as dars 4 of the text.
   Other series use `<NN>_<topic>`. Latin letters, lowercase, underscores.
   Confirm the number with the user when unsure.
-- **Final deck names** (Urdu title allowed):
-  `<عنوان> — پریزنٹیشن.pptx` and `<عنوان> — مدرس.pptx`.
+- **File names are always in English** (Latin letters, lowercase, underscores), for decks, scripts,
+  notes and folders; Urdu titles belong inside the deck. Final decks:
+  `<lesson folder>[_<part>]_mudarris.pptx` and `..._presentation.pptx`,
+  e.g. `p3_05_surah_hujurat_ruku1_mudarris.pptx`.
 - Only final decks go in `04_output`. When a deck is replaced, move the old one to `_archive`.
 - Before moving, renaming or archiving existing decks, ask the user **file by file**.
 - PowerPoint lock files (`~$*.pptx`) are leftovers: delete them only when that deck is not open.
@@ -110,6 +120,21 @@ G:\My Drive\dars\
 Shared by both versions:
 - Fonts: **Jameel Noori Nastaleeq** for Urdu, **Al_Mushaf** for Arabic, never a Latin font
   in Urdu/Arabic text (`lib.py` splits runs by font coverage and handles RTL marks).
+- **Tamheedi nukaat**: when the dars is mainly on a surah, there is **always exactly one slide**
+  «سورۃ … — تمہیدی نکات», after the opening hadith and before the first ayah: theme, period of
+  revelation, link with the neighbouring surahs, main subjects. Take the points from **both** the
+  Muntakhab Nisaab sources (text + Tadreesi Nukat) and the «تمہیدی کلمات» of Bayan ul Quran;
+  explanation and which book each point is from go in the notes. The surah's division into parts
+  follows the source, never one of our own.
+- **Text before explanation**: every ayah or hadith a slide discusses or cites is first shown with its
+  Arabic text, full translation and reference; never only a reference.
+- **Shaan-e-nuzool always reaches today**: when an ayah has a specific occasion of revelation, first
+  show the report (text, translation, reference), then one slide «شانِ نزول سے آج تک»: what happened
+  then → the general principle (the wording is general even when the cause is specific) → a concrete
+  situation of our own time where it applies. The present-day example must follow from the ayah.
+- **Examples from the companions**: where an ayah teaches a conduct (such as adab), show how the
+  companions practised it, from authentic reports. When one report carries more than one lesson,
+  give each lesson its own point.
 - Theme: green / gold / cream, from `_shared/theme/reference_theme.pptx`
   (colours and backgrounds are defined in `lib.py`).
 - Urdu digits (۱۲۳) and Urdu list numbering (۱۔ ۲۔), not Latin.
@@ -158,6 +183,14 @@ Shared by both versions:
    `{"<slide no.>": ["point 1", "point 2", ...]}`; each value must be a **list** of points
    (a plain string breaks into one paragraph per character). Mark Arabic in notes with `{...}`.
 5. Look at rendered slides (export PNGs with `check.ps1 -outdir`) before saying a deck is done.
+
+**Amendments**: when the user asks for a change in a finished deck, change **only those slides**, never
+rebuild the deck over it (the user may have edited it in PowerPoint). Edit the slide in the lesson script,
+then run `amend.py deck.pptx new_build.pptx --slides 8,22 [--add 12] [--drop 30]` from the kit
+(newer lesson scripts wrap it: `python <script>.py --amend 8,22`). First read those slides in the deck
+itself, so that a hand edit on them is carried into the script and not lost. The deck must be closed in
+PowerPoint; the previous version is kept in `_archive`. Then check the changed slides as above.
+Keep each slide's speaker notes right under the slide in the script, so that a change stays local.
 
 ## 5. Lessons so far
 

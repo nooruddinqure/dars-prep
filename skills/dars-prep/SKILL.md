@@ -29,6 +29,13 @@ Read it before starting; it wins wherever this summary is shorter.
 - **Every point on a slide, as a short phrase; all explanation in the speaker notes.**
   An ayah's or hadith's translation is given in full.
 - Opening hadith (if chosen) right after the title slide, as an Arabic | Urdu phrase table with reference.
+- Dars on a surah: always one slide of **تمہیدی نکات** before the first ayah, merged from the
+  Muntakhab Nisaab sources and the introduction in Bayan ul Quran.
+- Every ayah or hadith cited is shown with its text and translation before it is explained.
+- File names always in English (lowercase, underscores), e.g. `p3_05_surah_hujurat_ruku1_mudarris.pptx`.
+- Changes to a finished deck: only the slides asked for, with `amend.py`; never rebuild over it.
+- Every shaan-e-nuzool is carried to today: the report → the general principle → a concrete
+  present-day situation. Where an ayah teaches a conduct, add examples of the companions' practice.
 - Philosophical points (if chosen): the philosophy related to the concept, placed **with the
   ayah and/or topic** it belongs to, not in a separate section; sources named in the notes.
   Propose them to the user first; only the points the user approves go into the deck.
