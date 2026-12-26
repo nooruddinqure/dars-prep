@@ -34,6 +34,8 @@ Read it before starting; it wins wherever this summary is shorter.
 - Every ayah or hadith cited is shown with its text and translation before it is explained.
 - File names always in English (lowercase, underscores), e.g. `p3_05_surah_hujurat_ruku1_mudarris.pptx`.
 - Changes to a finished deck: only the slides asked for, with `amend.py`; never rebuild over it.
+- Key words of each ayah are highlighted (`[[word]]`) and explained from a named source (`T_words`);
+  a one-line «ربط» before the next ayah where relevant.
 - Every shaan-e-nuzool is carried to today: the report → the general principle → a concrete
   present-day situation. Where an ayah teaches a conduct, add examples of the companions' practice.
 - Philosophical points (if chosen): the philosophy related to the concept, placed **with the

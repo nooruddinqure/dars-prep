@@ -20,6 +20,7 @@ AR = 'Al_Mushaf'
 GREEN, DARK, TEXT, GOLD, MUTED = '14523C', '0E2A1E', '1C3B2E', 'B08A2E', '5F7A6C'
 BEIGE, MINT, CREAM, WHITE = 'DCCFA8', 'E6F0E6', 'FFFDF5', 'FFFFFF'
 ROW1, ROW2 = 'FBF8F0', 'F2EEE0'
+KEY = 'A3341F'             # [[key word]] of an ayah or hadith
 
 L, W = 0.62, 12.09          # content left edge / width (inches)
 R = L + W
@@ -113,9 +114,11 @@ def rpr(font, sz, color, bold=False):
 
 
 def runs_xml(s, size, color, base_font=UR, bold=False, ar_scale=1.12, ar_color=None):
-    """Rich string -> <a:r> elements."""
+    """Rich string -> <a:r> elements. [[word]] (whole words, also inside {arabic}) is shown in the key-word colour."""
     xml = []
-    for text, is_ar, b in parse_rich(s):
+    parts = [(piece, is_ar, b, k % 2 == 1) for text, is_ar, b in parse_rich(s)
+             for k, piece in enumerate(re.split(r'\[\[(.*?)\]\]', text)) if piece]
+    for text, is_ar, b, key in parts:
         if base_font == AR and not is_ar:
             is_ar = True
         if is_ar:
@@ -123,6 +126,8 @@ def runs_xml(s, size, color, base_font=UR, bold=False, ar_scale=1.12, ar_color=N
             col = ar_color or color
         else:
             font, sz, t, col = UR, size, rlm(norm_ur(text)), color
+        if key:
+            col = KEY
         for f, piece in split_cov(t, font):
             if f == UR and font == AR:
                 piece = rlm(piece)

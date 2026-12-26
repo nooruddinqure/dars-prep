@@ -135,6 +135,12 @@ Shared by both versions:
 - **Examples from the companions**: where an ayah teaches a conduct (such as adab), show how the
   companions practised it, from authentic reports. When one report carries more than one lesson,
   give each lesson its own point.
+- **Key words of every ayah**: mark the important words and concepts in the ayah table, in the Arabic and its
+  translation, with `[[word]]` (e.g. عدل and قسط). When they need explaining, a «اہم الفاظ» slide follows the
+  ayah (`T_words`: word, meaning, what to notice); a central concept also gets its related ayat or hadith with
+  text and translation. Meanings come from a source (e.g. al-Mufradat of Raghib), named in the notes.
+- **Link to the previous ayah**: where there is a relevant link, one short line «ربط: …» stands above the next
+  ayah (`T_ayah_table(..., link='…')`). One line only; the source of the link goes in the notes.
 - Theme: green / gold / cream, from `_shared/theme/reference_theme.pptx`
   (colours and backgrounds are defined in `lib.py`).
 - Urdu digits (۱۲۳) and Urdu list numbering (۱۔ ۲۔), not Latin.

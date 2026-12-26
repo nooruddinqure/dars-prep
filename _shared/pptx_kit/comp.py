@@ -86,10 +86,12 @@ def T_ayah(d, sec, t, ar, ref, tr=None, ar_size=46, tr_size=34, ha=None, pre=Non
     return s
 
 
-def T_ayah_table(d, sec, t, rows, ref, ar_size=40, tr_size=34, ar_w=0.55, max_rows=None, lnf=1.4, pad=0.03):
+def T_ayah_table(d, sec, t, rows, ref, ar_size=40, tr_size=34, ar_w=0.55, max_rows=None, lnf=1.4, pad=0.03,
+                 link=None):
     """Ayah split into meaningful phrases: compact two-column table, Arabic phrase on the right,
     its Urdu translation on the left, one phrase per row. rows: [(arabic, urdu), ...]
-    As many phrases per slide as fit at this size; the rest continue on the next slide ('... (جاری)')."""
+    As many phrases per slide as fit at this size; the rest continue on the next slide ('... (جاری)').
+    link: one line above the table that ties this ayah to the one before it (the reference then stands beside the title)."""
     import math
     y, bot = 1.45, 6.78
     if max_rows is None:
@@ -102,7 +104,11 @@ def T_ayah_table(d, sec, t, rows, ref, ar_size=40, tr_size=34, ar_w=0.55, max_ro
         part = rows[c * per:(c + 1) * per]
         s = Slide(d, 'ayah', sec)
         small_title(s, t if c == 0 else t + ' (جاری)')
-        s.text(L, 0.98, W, 0.42, ref, size=24, color=GOLD, align='c')
+        if link and c == 0:
+            s.text(L, 0.3, 3.4, 0.7, ref, size=24, color=GOLD, align='l')
+            s.text(L, 0.88, W, 0.42, '**ربط:** ' + link, size=26, color=TEXT, align='c')
+        else:
+            s.text(L, 0.98, W, 0.42, ref, size=24, color=GOLD, align='c')
         rh = (bot - y) / len(part)
         s.click('up')
         s.table(L, y, W, [W * ar_w, W * (1 - ar_w)], [list(r) for r in part], header=False,
@@ -110,6 +116,17 @@ def T_ayah_table(d, sec, t, rows, ref, ar_size=40, tr_size=34, ar_w=0.55, max_ro
         footer(s)
         out.append(s)
     return out
+
+
+def T_words(d, sec, t, rows, size=30, ar_size=38, col_w=(3.0, 4.2)):
+    """Key words of an ayah: word | meaning | what to notice, one word per row."""
+    s = Slide(d, 'content', sec)
+    y = title(s, t)
+    s.click('up')
+    s.table(L, y, W, [*col_w, W - sum(col_w)], [['لفظ', 'معنی', 'توجہ طلب بات']] + [list(r) for r in rows],
+            size=size, ar_cols=(0,), ar_size=ar_size, row_h=(BOT - y) / (len(rows) + 1), align='c', lnf=1.4, pad=0.03)
+    footer(s)
+    return s
 
 
 def T_two_ayah(d, sec, t, items, ar_size=34, tr_size=26, split=0.5):
