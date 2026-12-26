@@ -64,7 +64,7 @@ dars/
 │  ├─ fetch_sources.py       downloads the books into sources/pdf/ (not in git)
 │  └─ get_dars.py            copies one dars's pages into a lesson's 01_sources
 ├─ _shared/
-│  ├─ pptx_kit/              lib.py, comp.py, add_notes.py, check.ps1 (copy into a lesson's 03_build)
+│  ├─ pptx_kit/              lib.py, comp.py, viz.py, pictures.py, amend.py, add_notes.py, rtl_check.py, legible_check.py, check.ps1
 │  ├─ theme/reference_theme.pptx   backgrounds, colours and fonts every deck copies
 │  ├─ lesson_template/       empty lesson folder to copy
 │  └─ example/               a 4-slide example lesson script
@@ -132,6 +132,12 @@ Shared by both versions:
   show the report (text, translation, reference), then one slide «شانِ نزول سے آج تک»: what happened
   then → the general principle (the wording is general even when the cause is specific) → a concrete
   situation of our own time where it applies. The present-day example must follow from the ayah.
+- **No companion is named with a mistake** (decks are shown in public): where a report mentions a companion's
+  slip, write «[ایک صحابی]» in square brackets in place of the name, in the Arabic, the translation and the notes;
+  the reference stays.
+- **No forced links**: do not bring in terms or a scheme that the ayah and its sources do not mention, only to make
+  a relationship.
+- **A word is explained only after it has appeared**: the slide on a word comes after the ayah that contains it.
 - **Examples from the companions**: where an ayah teaches a conduct (such as adab), show how the
   companions practised it, from authentic reports. When one report carries more than one lesson,
   give each lesson its own point.
@@ -170,6 +176,17 @@ Shared by both versions:
 **Presentation version**: visual and animated
 - Fade/rise click animations and push transitions (as in `lib.py`).
 - Tables, diagrams and cards to show structure; short text on each slide.
+- **Picture first**: where a picture helps (an incident, a parable, a present-day example), a full-screen picture opens
+  the slide and the first click reveals the content (`Slide.cover`). The user makes the pictures: the build writes a
+  file of image prompts with file names into `02_notes`; the pictures go into `03_build/images` and
+  `pictures.py deck.pptx <folder>` puts them in. No faces and no text in the pictures.
+- **Sizes**: Arabic and translation of an ayah or hadith at least **40 pt**; nothing on screen under **32 pt**
+  (so no footer, tracker or slide number).
+- **Whole screen**: thin border, small margins (`lib.Deck(REF, bg={'content': wide_bg.png})`).
+- **Strong contrast**: very dark on very light or the reverse, also in coloured boxes.
+- Diagram parts are in `viz.py`: `T_reveal` (whole Arabic first, then one click per phrase's translation),
+  `T_then_now`, `chain`, `scale`, `node`/`arrow`/`join`, `picture` (labelled slot inside a slide),
+  small drawings `man`, `woman`, `house`, `mosque`, `crate`, and the map `pakistan`.
 
 **Mudarris version**: for reading
 - Same theme, **no animations or transitions**.
@@ -183,7 +200,8 @@ Shared by both versions:
    (see `_shared/example/example_dars.py`) and builds the deck(s):
    `lib.Deck(REF)` for the presentation, `lib.Deck(REF, animate=False)` for the mudarris version.
    Text markup: `{arabic}` switches to Al_Mushaf, `**bold**`.
-3. Run `rtl_check.py deck.pptx` (must print 0 problems), then run `check.ps1` (it opens the deck in PowerPoint and reports overflowing text boxes and tables)
+3. Run `rtl_check.py deck.pptx` (must print 0 problems), for a presentation also `legible_check.py deck.pptx`
+   (sizes and contrast, 0 problems), then run `check.ps1` (it opens the deck in PowerPoint and reports overflowing text boxes and tables)
    and fix every overflow before handing the deck over.
 4. Add speaker notes with `add_notes.py deck.pptx notes.json`. JSON format:
    `{"<slide no.>": ["point 1", "point 2", ...]}`; each value must be a **list** of points

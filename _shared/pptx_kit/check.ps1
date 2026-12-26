@@ -30,5 +30,6 @@ foreach ($sl in $pres.Slides) {
     $sl.Export(("{0}\s_{1:D3}.png" -f $outdir, $n), "PNG", 1280, 720)
   }
 }
-$pres.Close(); $pp.Quit()
+$pres.Close()
+if ($pp.Presentations.Count -eq 0) { $pp.Quit() }   # never close decks the user has open
 $out

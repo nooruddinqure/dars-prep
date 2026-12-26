@@ -86,18 +86,25 @@ def put(old, part, new, src):
     """write slide `src` of the new build into `part` of the old deck, notes included"""
     layout = target(old, part, 'slideLayout') or target(old, order(old)[0][1], 'slideLayout')
     notes = target(old, part, 'notesSlide') or free(old, 'ppt/notesSlides/notesSlide%d.xml')
-    img = new[target(new, src, 'image')]
-    h = hashlib.md5(img).digest()
-    media = next((n for n, b in old.items() if n.startswith('ppt/media/') and hashlib.md5(b).digest() == h), None)
-    if media is None:
-        media = free(old, 'ppt/media/kit%d.png')
-        old[media] = img
+    pics = []                                     # background and pictures: (relationship id, media part in the old deck)
+    for rid, kind, t in rels(new, src):
+        if kind != 'image':
+            continue
+        h, ext = hashlib.md5(new[t]).digest(), posixpath.splitext(t)[1]
+        media = next((n for n, b in old.items() if n.startswith('ppt/media/') and hashlib.md5(b).digest() == h), None)
+        if media is None:
+            media = free(old, 'ppt/media/kit%d' + ext)
+            old[media] = new[t]
+        if f'Extension="{ext[1:]}"' not in old[CTYPES].decode():
+            old[CTYPES] = re.sub(r'(<Types[^>]*>)', rf'\1<Default Extension="{ext[1:]}" ContentType="image/{ext[1:].replace("jpg", "jpeg")}"/>',
+                                 old[CTYPES].decode(), count=1).encode()
+        pics.append((rid, media))
     old[part] = new[src]
     ctype(old, part, 'slide')
     up = lambda t: '../' + t[len('ppt/'):]
     old[rels_name(part)] = (HEAD + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
         f'<Relationship Id="rId1" Type="{T}slideLayout" Target="{up(layout)}"/>'
-        f'<Relationship Id="rId2" Type="{T}image" Target="{up(media)}"/>'
+        + ''.join(f'<Relationship Id="{i}" Type="{T}image" Target="{up(m)}"/>' for i, m in pics) +
         f'<Relationship Id="rId9" Type="{T}notesSlide" Target="{up(notes)}"/></Relationships>').encode()
     master = target(old, PRES, 'notesMaster') or 'ppt/notesMasters/notesMaster1.xml'
     old[notes] = new[target(new, src, 'notesSlide')]
@@ -196,6 +203,10 @@ def main():
     arch = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(a.deck)), '..', '_archive'))
     keep = os.path.join(arch if os.path.isdir(arch) else os.path.dirname(os.path.abspath(a.deck)),
                         os.path.splitext(os.path.basename(a.deck))[0] + '_previous.pptx')
+    k = 1
+    while os.path.exists(keep):                    # an earlier version in the archive is never overwritten
+        k += 1
+        keep = re.sub(r'_previous\d*\.pptx$', f'_previous{k}.pptx', keep)
     shutil.copy2(a.deck, keep)
     try:
         os.replace(tmp, a.deck)
